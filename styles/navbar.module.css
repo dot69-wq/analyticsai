@@ -1,0 +1,82 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 2.5vw;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  position: fixed;
+  top: 0;
+  /* width: 100%; */
+  z-index: 1000;
+}
+
+/* Desktop Navigation */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Mobile Drawer */
+
+.drawer {
+  width: 280px;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* List items inside the drawer */
+.drawer .MuiListItem-root {
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.drawer .MuiListItem-root:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* Auth Buttons */
+.drawer .MuiButton-root {
+  width: 100%;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.drawer .MuiButton-outlined {
+  color: #00DFFC;
+  border-color: #00DFFC;
+}
+
+.drawer .MuiButton-contained {
+  background-color: #00DFFC;
+  color: #0A0F24;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navLinks {
+    display: none;
+  }
+
+  .navButtons {
+    display: none;
+  }
+
+}
