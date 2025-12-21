@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Box, Divider, Typography } from "@mui/material";
+import { Box, Divider, Typography, useTheme, useMediaQuery } from "@mui/material";
 
 const audience = [
     {
@@ -58,49 +58,151 @@ const audience = [
 ];
 
 export default function Audience() {
+    const theme = useTheme();
+    const isBelowXl = useMediaQuery(theme.breakpoints.down("xl"));
+    const isBelowLg = useMediaQuery(theme.breakpoints.down("lg"));
+    const isBelowMd = useMediaQuery(theme.breakpoints.down("md"));
+    const isBelowSm = useMediaQuery(theme.breakpoints.down("sm"));
+
+    // Responsive SVG sizes
+    const getSvgSize = () => {
+        if (isBelowSm) return 36;
+        if (isBelowMd) return 42;
+        if (isBelowLg) return 48;
+        if (isBelowXl) return 52;
+        return 58;
+    };
+
+    const svgSize = getSvgSize();
+
+    // Responsive font sizes
+    const getFontSizes = () => {
+        if (isBelowSm) return { fontSize: "12px", lineHeight: "16px" };
+        if (isBelowMd) return { fontSize: "13px", lineHeight: "18px" };
+        if (isBelowLg) return { fontSize: "14px", lineHeight: "20px" };
+        if (isBelowXl) return { fontSize: "15.36px", lineHeight: "23.07px" };
+        return { fontSize: "21.94px", lineHeight: "32.95px" };
+    };
+
+    const { fontSize, lineHeight } = getFontSizes();
+
+    // Responsive label width
+    const getLabelWidth = () => {
+        if (isBelowSm) return "4rem";
+        if (isBelowMd) return "4.5rem";
+        if (isBelowLg) return "5rem";
+        if (isBelowXl) return "5.6rem";
+        return "8rem";
+    };
+
+    const labelWidth = getLabelWidth();
+
+    // Clone icons with responsive sizes
+    const responsiveAudience = audience.map(item => ({
+        ...item,
+        icon: React.cloneElement(item.icon, {
+            width: svgSize,
+            height: svgSize,
+            style: { minWidth: svgSize, minHeight: svgSize }
+        })
+    }));
+
     return (
         <Box
-  sx={{
-    display: "flex",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    flexWrap: "wrap",
-    py: 6,
-    px: 2,
-   width:'100%',
-   maxWidth:'1300px',
-  }}
->
-  {audience.map((item, index) => (
-    <Box
-      key={index}
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        px: 3,
-        textAlign: "center",
-        color: "#777",
-      }}
-    >
-      {item.icon}
-      <Typography
-        sx={{
-          fontWeight: 500,
-          fontSize: { xs: "15.36px", xl: "21.94px" }, // 30% decrease below xl
-          lineHeight: { xs: "23.07px", xl: "32.95px" }, // 30% decrease below xl
-          ml: 2,
-          width: { xs: "5.6rem", xl: "8rem" }, // 30% decrease below xl
-          textAlign: "left",
-        }}
-      >
-        {item.label}
-      </Typography>
-      {index !== audience.length - 1 && (
-        <Divider orientation="vertical" flexItem  sx={{  bgcolor:'#E5E5E5' }} />
-      )}
-    </Box>
-  ))}
-</Box>
-
+            sx={{
+                display: "flex",
+                flexDirection: { xs: "column", md: "row" },
+                justifyContent: "space-evenly",
+                alignItems: { xs: "flex-start", md: "center" },
+                flexWrap: "wrap",
+                py: { xs: 4, sm: 5, md: 6 },
+                px: { xs: 2, sm: 3, md: 4 },
+                width: '100%',
+                maxWidth: '1300px',
+                mx: "auto",
+                gap: { xs: 2, sm: 3, md: 0 },
+            }}
+        >
+            {responsiveAudience.map((item, index) => (
+                <React.Fragment key={index}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            px: { xs: 1, sm: 2, md: 3 },
+                            py: { xs: 1, sm: 1.5 },
+                            width: { 
+                                xs: "100%", 
+                                sm: "calc(50% - 16px)", 
+                                md: "auto" 
+                            },
+                            minHeight: { xs: "60px", sm: "70px" },
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                flexShrink: 0,
+                            }}
+                        >
+                            {item.icon}
+                        </Box>
+                        <Typography
+                            sx={{
+                                fontWeight: 500,
+                                fontSize: fontSize,
+                                lineHeight: lineHeight,
+                                ml: { xs: 1.5, sm: 2, md: 2 },
+                                width: labelWidth,
+                                minWidth: labelWidth,
+                                textAlign: "left",
+                                color: "#777",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                            }}
+                        >
+                            {item.label}
+                        </Typography>
+                    </Box>
+                    
+                    {/* Responsive dividers */}
+                    {index !== responsiveAudience.length - 1 && (
+                        <>
+                            {/* Vertical divider for desktop/tablet */}
+                            <Divider 
+                                orientation="vertical" 
+                                flexItem 
+                                sx={{ 
+                                    bgcolor: '#E5E5E5',
+                                    display: { 
+                                        xs: 'none', 
+                                        md: 'block',
+                                        height: { md: '40px', lg: '50px', xl: '60px' },
+                                        mx: { md: 1, lg: 1.5, xl: 2 },
+                                    } 
+                                }} 
+                            />
+                            
+                            {/* Horizontal divider for mobile/tablet */}
+                            <Divider 
+                                orientation="horizontal" 
+                                flexItem 
+                                sx={{ 
+                                    bgcolor: '#E5E5E5',
+                                    display: { 
+                                        xs: 'block', 
+                                        md: 'none',
+                                        width: '100%',
+                                        my: 1
+                                    } 
+                                }} 
+                            />
+                        </>
+                    )}
+                </React.Fragment>
+            ))}
+        </Box>
     );
 }

@@ -17,6 +17,7 @@ const buttonHeight = isBelowXl ? 210 : 195; // 20% reduction
 const semiCircleSize = isBelowXl ? { width: 168, height: 123 } : { width: 210, height: 154 } ; // 30% reduction
 const semiCircle2Size = isBelowXl ? { width: 140, height: 105 } : { width: 175, height: 131 } ; // 30% reduction
 
+const isBelowMd = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
     <Box
@@ -83,6 +84,7 @@ const semiCircle2Size = isBelowXl ? { width: 140, height: 105 } : { width: 175, 
               left: 0,
               p: 2,
               overflow: "hidden",
+              display: isBelowMd ? "none" : "block"
             }}
           >
             <Box sx={{ float: "right" }}>

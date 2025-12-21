@@ -1,5 +1,12 @@
-import { Box, CardContent, List, Typography, useTheme, useMediaQuery } from '@mui/material'
-import React from 'react'
+"use client";
+
+import {
+  Box,
+  CardContent,
+  List,
+  Typography,
+} from "@mui/material";
+import React from "react";
 import Image from "next/image";
 
 const highlights = [
@@ -11,104 +18,130 @@ const highlights = [
 ];
 
 const About = () => {
-  const theme = useTheme();
-  const isBelowXl = useMediaQuery(theme.breakpoints.down("xl"));
-  
-  // Calculate responsive values (20% reduction when below xl)
-  const headingFontSize = isBelowXl ? "56px" : "70px";
-  const subHeadingFontSize = isBelowXl ? "20.8px" : "26px";
-  const productHeadingFontSize = isBelowXl ? "51.2px" : "64px";
-  const productHeadingLineHeight = isBelowXl ? "3.4rem" : "4.25rem";
-  const highlightFontSize = isBelowXl ? "24.8px" : "31px";
-  const iconSize = isBelowXl ? 28 : 35;
-  const imageWidth = isBelowXl ? 612 : 612;
-  const imageHeight = isBelowXl ? 392 : 392;
-  const smallImageWidth1 = isBelowXl ? 259 : 259;
-  const smallImageHeight1 = isBelowXl ? 145 : 145;
-  const smallImageWidth2 = isBelowXl ? 290 : 290;
-  const smallImageHeight2 = isBelowXl ? 270 : 278;
-  const semiCircle10Height = isBelowXl ? 140 : 175;
-  const semiCircle10Width = isBelowXl ? 64 : 80;
-  const semiCircle11Width = isBelowXl ? 272 : 340;
-  const semiCircle11Height = isBelowXl ? 128 : 160;
-
   return (
-    <Box sx={{
-      py: 4, px: 4, textAlign: "center", maxWidth: "1300px",
-      width: "100%",
-      mx: "auto",
-    }}>
-
-      <Box textAlign="center" mx="auto" px={2}>
-        <Typography sx={{
-          fontSize: headingFontSize, 
-          fontWeight: 700,
-          fontFamily: "var(--font-plus-jakarta-sans)",
-          color: "#1B1B1B",
-          lineHeight: 1.2,
-        }}>
+    <Box
+      sx={{
+        py: { xs: 4, md: 6 },
+        px: { xs: 2, sm: 3, md: 4 },
+        textAlign: "center",
+        maxWidth: "1300px",
+        width: "100%",
+        mx: "auto",
+      }}
+    >
+      {/* Heading */}
+      <Box textAlign="center" mx="auto" maxWidth="900px">
+        <Typography
+          sx={{
+            fontSize: {
+              xs: "36px",
+              sm: "44px",
+              md: "56px",
+              xl: "70px",
+            },
+            fontWeight: 700,
+            fontFamily: "var(--font-plus-jakarta-sans)",
+            color: "#1B1B1B",
+            lineHeight: 1.2,
+          }}
+        >
           What is Solvio?
         </Typography>
-        <Typography sx={{
-          fontSize: subHeadingFontSize, 
-          fontWeight: 400,
-          fontFamily: "var(--font-poppins)",
-          color: "#484848",
-          mt: 2,
-          lineHeight: 1.4,
-        }}>
-          Solvio is an AI-powered analytics platform that unifies data integration, modeling,
-          visualization, and collaboration into one intuitive workspace. Its designed for teams
-          who want to move faster with data — without switching between multiple tools.
+
+        <Typography
+          sx={{
+            fontSize: {
+              xs: "16px",
+              sm: "18px",
+              md: "20.8px",
+              xl: "26px",
+            },
+            fontWeight: 400,
+            fontFamily: "var(--font-poppins)",
+            color: "#484848",
+            mt: 2,
+            lineHeight: 1.5,
+          }}
+        >
+          Solvio is an AI-powered analytics platform that unifies data integration,
+          modeling, visualization, and collaboration into one intuitive workspace.
+          It’s designed for teams who want to move faster with data — without
+          switching between multiple tools.
         </Typography>
       </Box>
 
+      {/* Highlight Section */}
       <Box
         sx={{
           display: "flex",
-          flexDirection: { xs: "column", md: "row" },
+          flexDirection: { xs: "column", lg: "row" },
           bgcolor: "#0082B2",
           color: "white",
-          borderRadius: '40px',
-          px: isBelowXl ? 4.8 : 6,
-          py: isBelowXl ? 8 : 10,
+          borderRadius: "40px",
+          px: { xs: 3, md: 5, xl: 6 },
+          py: { xs: 5, md: 8, xl: 10 },
           alignItems: "center",
           justifyContent: "space-between",
           mt: 5,
-          position: 'relative'
+          position: "relative",
+          gap: { xs: 4, lg: 6 },
         }}
       >
-        {/* Left Section */}
+        {/* Left Content */}
         <Box sx={{ flex: 1 }}>
-          <CardContent>
-            <Typography sx={{
-              fontWeight: 'bold',
-              fontSize: productHeadingFontSize,
-              textAlign: 'left',
-              lineHeight: productHeadingLineHeight,
-              fontFamily: "var(--font-plus-jakarta-sans)",
-            }} mb={isBelowXl ? 4.8 : 6}>
+          <CardContent sx={{ p: 0 }}>
+            <Typography
+              sx={{
+                fontWeight: 700,
+                fontSize: {
+                  xs: "32px",
+                  sm: "40px",
+                  md: "48px",
+                  xl: "64px",
+                },
+                textAlign: "left",
+                lineHeight: 1.2,
+                fontFamily: "var(--font-plus-jakarta-sans)",
+              }}
+              mb={{ xs: 3, md: 5 }}
+            >
               Product <br /> Highlights
             </Typography>
-            <List>
-              {highlights.map((item, i) => (
 
-                <Box key={i} sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 1.5,
-                  mb: isBelowXl ? 2.4 : 3
-                }} >
-                  <svg 
-                    width={iconSize} 
-                    height={iconSize} 
-                    viewBox="0 0 35 35" 
-                    fill="none" 
+            <List sx={{ p: 0 }}>
+              {highlights.map((item, i) => (
+                <Box
+                  key={i}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                    mb: { xs: 2, md: 3 },
+                  }}
+                >
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 35 35"
+                    fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <circle cx="17.2412" cy="17.7588" r="15.8044" fill="url(#paint0_linear_883_721)" stroke="white" strokeWidth="2.87354" />
+                    <circle
+                      cx="17.5"
+                      cy="17.5"
+                      r="15"
+                      fill="url(#paint0)"
+                      stroke="white"
+                      strokeWidth="2"
+                    />
                     <defs>
-                      <linearGradient id="paint0_linear_883_721" x1="-9.46014" y1="44.4208" x2="29.8195" y2="11.0955" gradientUnits="userSpaceOnUse">
+                      <linearGradient
+                        id="paint0"
+                        x1="-9"
+                        y1="44"
+                        x2="30"
+                        y2="11"
+                      >
                         <stop stopColor="#005E8F" />
                         <stop offset="0.64" stopColor="#08A699" />
                         <stop offset="1" stopColor="#5FBE78" />
@@ -116,112 +149,124 @@ const About = () => {
                     </defs>
                   </svg>
 
-                  <Typography sx={{
-                    fontWeight: 400,
-                    fontSize: highlightFontSize,
-                    fontFamily: "var(--font-poppins)",
-                  }} >
+                  <Typography
+                    sx={{
+                      fontWeight: 400,
+                      fontSize: {
+                        xs: "16px",
+                        sm: "18px",
+                        md: "22px",
+                        xl: "31px",
+                      },
+                      fontFamily: "var(--font-poppins)",
+                    }}
+                  >
                     {item}
                   </Typography>
-
                 </Box>
-
               ))}
             </List>
           </CardContent>
         </Box>
 
-        {/* Right Section (Image Preview) */}
-        <Box>
-          <Box sx={{
-            width: imageWidth,
-            height: imageHeight,
-            borderRadius: '10px',
-            bgcolor: '#fff',
-            p: 1.5,
-            position: 'relative',
-            zIndex: 2
-          }}>
+        {/* Right Images */}
+        <Box sx={{ position: "relative", width: "100%", maxWidth: 620 }}>
+          {/* Main Image */}
+          <Box
+            sx={{
+              width: "100%",
+              borderRadius: "12px",
+              bgcolor: "#fff",
+              p: 1.5,
+              position: "relative",
+              zIndex: 2,
+            }}
+          >
             <Image
               src="/SQL_Code_Editor.png"
               alt="Product Preview"
-              width={imageWidth * 0.955} // Maintains proportion
-              height={imageHeight * 0.939} // Maintains proportion
-              style={{ borderRadius: "12px" }}
+              width={600}
+              height={380}
+              style={{ width: "100%", height: "auto", borderRadius: "12px" }}
             />
           </Box>
 
-          <Box sx={{ display: 'flex', gap: "1rem" }}>
-            <Box sx={{
-              width: smallImageWidth1,
-              height: smallImageHeight1,
-              borderRadius: "10px",
-              bgcolor: '#fff',
-              p: 1,
+          {/* Small Images */}
+          <Box
+            sx={{
+              display: "flex",
+              gap: 2,
               mt: 2,
-              position: 'relative',
-              zIndex: 2
-            }}>
+              flexWrap: { xs: "wrap", sm: "nowrap" },
+            }}
+          >
+            <Box
+              sx={{
+                width: "45%",
+                borderRadius: "10px",
+                bgcolor: "#fff",
+                p: 1,
+                zIndex: 2,
+              }}
+            >
               <Image
                 src="/dash.png"
-                alt="Product Preview"
-                width={smallImageWidth1 * 0.926} // Maintains proportion
-                height={smallImageHeight1 * 0.883} // Maintains proportion
-                style={{ borderRadius: "12px" }}
+                alt="Dashboard Preview"
+                width={260}
+                height={150}
+                style={{ width: "100%", height: "auto", borderRadius: "10px" }}
               />
             </Box>
 
-            <Box sx={{
-              width: smallImageWidth2,
-              height: smallImageHeight2,
-              borderRadius: "10px",
-              bgcolor: '#fff',
-              p: 1,
-              position: 'relative',
-              zIndex: 2,
-              mt: isBelowXl ? "-6.9rem" : "-7.4rem"
-            }}>
+            <Box
+              sx={{
+                width: "55%",
+                borderRadius: "10px",
+                bgcolor: "#fff",
+                p: 1,
+                zIndex: 2,
+                mt: { xs: 0, sm: "-90px" },
+              }}
+            >
               <Image
                 src="/share.png"
-                alt="Product Preview"
-                width={smallImageWidth2 * 0.945} // Maintains proportion
-                height={smallImageHeight2 * 0.942} // Maintains proportion
-                style={{ borderRadius: "12px" }}
+                alt="Share Preview"
+                width={300}
+                height={280}
+                style={{ width: "100%", height: "auto", borderRadius: "10px" }}
               />
             </Box>
           </Box>
-
         </Box>
 
+        {/* Decorations */}
         <Image
           src="/semiCircle10.png"
-          alt="Semi Circle Decoration"
-          height={semiCircle10Height}
-          width={semiCircle10Width}
+          alt="Decoration"
+          width={80}
+          height={175}
           style={{
             position: "absolute",
             right: 0,
-            top: isBelowXl ? '1.6rem' : '2rem',
-            zIndex: 0
+            top: "2rem",
+            zIndex: 0,
           }}
         />
 
         <Image
           src="/semiCircle11.png"
-          alt="Semi Circle Decoration"
-          width={semiCircle11Width}
-          height={semiCircle11Height}
+          alt="Decoration"
+          width={340}
+          height={160}
           style={{
             position: "absolute",
-            right: isBelowXl ? '12%' : '15%',
+            right: "15%",
             bottom: 0,
           }}
         />
-
       </Box>
-
     </Box>
-  )
-}
+  );
+};
 
-export default About
+export default About;

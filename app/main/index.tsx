@@ -107,7 +107,7 @@ const Main = ({ children }: { children: React.ReactNode }) => {
           </Box>
         </>
       ) : (
-        <>
+        <Box sx={{bgcolor:"#fff"}}>
           {!isLoading &&
             <Box>
               {!pathname.includes("auth") && <Image
@@ -119,7 +119,8 @@ const Main = ({ children }: { children: React.ReactNode }) => {
                   position: "fixed",
                   left: 0,
                   right: 0,
-                  zIndex: 1200
+                  zIndex: 1,
+
                 }}
                 onClick={() => { router.push("/home") }}
               />}
@@ -132,7 +133,7 @@ const Main = ({ children }: { children: React.ReactNode }) => {
               </>}
             </Box>
           }
-        </>
+        </Box>
       )}
     </>
   );

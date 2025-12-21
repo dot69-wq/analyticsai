@@ -12,7 +12,7 @@ const subHeadingFontSize = isBelowXl ? "18.2px" : "26px";
 
 
   return (
-    <Box sx={{ width: "100%", py: 6 }}>
+    <Box sx={{ width: "100%", py: 6, px:1 }}>
       {/* Headings */}
       <Typography
         sx={{
